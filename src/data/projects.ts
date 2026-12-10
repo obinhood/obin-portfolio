@@ -6,6 +6,8 @@
    English, no em dashes.
    ========================================================================== */
 
+import type { Theme } from "@/lib/theme";
+
 export type ProjectLink = { label: string; href: string };
 
 export type Project = {
@@ -19,6 +21,7 @@ export type Project = {
   accent: "signal" | "water" | "moss";
   image?: string; // cover, relative to /public
   gallery?: string[]; // extra screenshots shown in the case study
+  darkShots?: Record<string, string>; // dark-palette versions keyed by the light src, shown in the dark theme
   problem: string;
   approach: string;
   result: string;
@@ -28,6 +31,9 @@ export type Project = {
 
 const shots = (slug: string, n: number) =>
   Array.from({ length: n }, (_, i) => `/projects/gallery/${slug}-${i + 1}.webp`);
+
+/** The screenshot for the current theme: its dark-palette version in the dark theme, where one exists. */
+export const shotFor = (p: Project, src: string, theme: Theme) => (theme === "dark" && p.darkShots?.[src]) || src;
 
 export const projects: Project[] = [
   /* ------------------------------- featured ------------------------------- */
@@ -42,6 +48,11 @@ export const projects: Project[] = [
     accent: "signal",
     image: "/projects/urban-lines.webp",
     gallery: shots("urban-lines", 5),
+    // the same London editor and poster in the Graphite palette
+    darkShots: {
+      "/projects/urban-lines.webp": "/projects/urban-lines-dark.webp",
+      "/projects/gallery/urban-lines-2.webp": "/projects/gallery/urban-lines-2-dark.webp",
+    },
     problem:
       "Runners want a personal keepsake of a race they trained months for, with their own name, time and course on it, but generic map posters feel templated and the print quality rarely matches the moment.",
     approach:

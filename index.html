@@ -2,15 +2,15 @@
 <html lang="en-GB" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#141412" />
-    <!-- Apply the persisted theme before first paint to avoid a flash. Night is the default. -->
+    <meta name="theme-color" content="#050505" />
+    <!-- Apply the persisted theme before first paint to avoid a flash. Dark is the default. -->
     <script>
       try {
-        var t = localStorage.getItem("obin-atlas-theme");
+        var t = localStorage.getItem("obin-theme");
         document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
         if (t === "light") {
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute("content", "#EFEBE2");
+          if (m) m.setAttribute("content", "#F3F2EE");
         }
       } catch (e) {}
     </script>
@@ -50,11 +50,11 @@
     />
     <meta name="twitter:image" content="https://obinle.com/og-image.png" />
 
-    <!-- Fonts: Instrument Serif + Geist / Geist Mono (Google Fonts) -->
+    <!-- Fonts: Chakra Petch + IBM Plex Mono (Google Fonts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
