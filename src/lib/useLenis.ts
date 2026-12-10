@@ -42,7 +42,7 @@ export function scrollToAnchor(href: string) {
   const el = document.querySelector(href) as HTMLElement | null;
   if (!el) return;
   if (lenis) {
-    lenis.scrollTo(el, { offset: -72, duration: 1.2 });
+    lenis.scrollTo(el, { offset: -16, duration: 1.2 });
   } else {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });

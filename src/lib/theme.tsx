@@ -1,17 +1,17 @@
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
-type Theme = "dark" | "light";
+export type Theme = "dark" | "light";
 
 type ThemeContextValue = {
   theme: Theme;
-  toggle: () => void;
+  setTheme: (t: Theme) => void;
 };
 
-const ThemeContext = createContext<ThemeContextValue>({ theme: "dark", toggle: () => {} });
+const ThemeContext = createContext<ThemeContextValue>({ theme: "dark", setTheme: () => {} });
 
-// Key for the Atlas redesign; night is the default edition.
-const STORAGE_KEY = "obin-atlas-theme";
+// Dark is the default edition; the choice persists per browser.
+const STORAGE_KEY = "obin-theme";
 
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "dark";
@@ -21,7 +21,7 @@ function getInitialTheme(): Theme {
   } catch {
     /* storage blocked: fall through to the default */
   }
-  return "dark"; // brand default: night
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -31,7 +31,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute("data-theme", theme);
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#141412" : "#EFEBE2");
+      ?.setAttribute("content", theme === "dark" ? "#050505" : "#F3F2EE");
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {
@@ -39,11 +39,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme]);
 
-  const toggle = useCallback(() => {
-    setTheme((t) => (t === "dark" ? "light" : "dark"));
-  }, []);
-
-  return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
+  return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
